@@ -1,0 +1,5 @@
+allowBuilds:
+  '@scarf/scarf': false
+permissions:
+  drizzle-kit:
+    skills: false
