@@ -1,126 +1,260 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🛒 Shop API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A modern and secure e-commerce REST API built with **NestJS**, **PostgreSQL**, and **Drizzle ORM**.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Shop API provides the core functionality of an online store, including product management, shopping carts, order processing, and secure authentication. It focuses on reliable checkout operations, stock consistency, and role-based access control.
 
-## Description
+## ✨ Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- **Authentication & Authorization**
+  - JWT-based authentication.
+  - Access and refresh token management.
+  - Role-based access control (Customer & Staff).
+  - Protected routes and permission policies.
 
-## Project setup
+- **Product Management**
+  - Browse and search products.
+  - Create and update products (Staff only).
+  - Product activation and stock management.
+  - Pagination and filtering.
 
-```bash
-$ pnpm install
-```
+- **Shopping Cart**
+  - Individual cart for each customer.
+  - Add, update, and remove cart items.
+  - Automatic price calculation.
+  - Real-time product availability checks.
 
-## Compile and run the project
+- **Order Management**
+  - Create orders from shopping carts.
+  - View personal order history.
+  - Cancel unshipped orders.
+  - Ship orders (Staff only).
 
-```bash
-# development
-$ pnpm run start
+- **Reliable Checkout**
+  - Database transactions.
+  - Atomic stock updates.
+  - Protection against overselling.
+  - Safe handling of concurrent checkout requests.
+  - Consistent order pricing.
 
-# watch mode
-$ pnpm run start:dev
+## 🛠️ Tech Stack
 
-# production mode
-$ pnpm run start:prod
-```
+| Technology | Purpose |
+|---|---|
+| [NestJS](https://nestjs.com/) | Backend Framework |
+| [TypeScript](https://www.typescriptlang.org/) | Programming Language |
+| [PostgreSQL](https://www.postgresql.org/) | Database |
+| [Drizzle ORM](https://orm.drizzle.team/) | Database ORM |
+| [Zod](https://zod.dev/) | Schema Validation |
+| JWT | Authentication |
+| Docker | Database Environment |
+| Vitest | Testing |
 
-## Run tests
+## 📋 Requirements
 
-```bash
-# unit tests
-$ pnpm run test
+Make sure you have the following installed:
 
-# e2e tests
-$ pnpm run test:e2e
+- Node.js
+- npm
+- Docker
+- Git
 
-# test coverage
-$ pnpm run test:cov
-```
+## 🚀 Getting Started
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Observability
-
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-This project is already instrumented. To connect it, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+### 1. Clone the repository
 
 ```bash
-$ npx @nestjs/observe link
+git clone https://github.com/mammaadDeveloper/shop-api.git
+
+cd shop-api
 ```
 
-It writes the app key and secret into `.env` and makes every `nest start` script (`start`, `start:dev`, `start:debug`) load it. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+### 2. Install dependencies
 
-Or do it by hand: create an application and an API key at [observe.nestjs.com](https://observe.nestjs.com), and set the pair as `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment the app runs in.
+```bash
+npm install
+```
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+### 3. Configure environment variables
 
-## Resources
+Create a `.env` file in the root directory:
 
-Check out a few resources that may come in handy when working with NestJS:
+```env
+DATABASE_URL=postgres://postgres:shop@localhost:5432/shop
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+JWT_SECRET=your_secure_jwt_secret
 
-## Support
+OBSERVE_APP_KEY=
+OBSERVE_APP_SECRET=
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Generate a secure JWT secret:
 
-## Stay in touch
+```bash
+openssl rand -base64 32
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### 4. Start PostgreSQL
 
-## License
+You can use Docker to run a PostgreSQL container:
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+```bash
+docker run -d \
+  --name shop-db \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=shop \
+  -e POSTGRES_DB=shop \
+  -p 5432:5432 \
+  postgres:17
+```
+
+### 5. Run database migrations
+
+Generate and apply database migrations:
+
+```bash
+npx drizzle-kit generate --name=shop
+
+npx drizzle-kit migrate
+```
+
+### 6. Start the development server
+
+```bash
+npm run start:dev
+```
+
+The API will be available at:
+
+```text
+http://localhost:3000
+```
+
+## 📡 API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/sign-up` | Register a new account |
+| POST | `/auth/token` | Obtain authentication tokens |
+| POST | `/auth/token/refresh` | Refresh access token |
+| POST | `/auth/token/revoke` | Revoke refresh token |
+| GET | `/me` | Get current user profile |
+
+### Products
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| GET | `/products` | Public | Get all products |
+| GET | `/products/:id` | Public | Get product details |
+| POST | `/products` | Staff | Create a product |
+| PATCH | `/products/:id` | Staff | Update a product |
+
+### Shopping Cart
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| GET | `/cart` | Customer | Get shopping cart |
+| PUT | `/cart/items/:productId` | Customer | Add or update cart item |
+| DELETE | `/cart/items/:productId` | Customer | Remove cart item |
+
+### Orders
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| POST | `/orders` | Customer | Checkout and create an order |
+| GET | `/orders` | Customer | Get personal orders |
+| GET | `/orders/:id` | Customer | Get order details |
+| POST | `/orders/:id/cancel` | Customer | Cancel an order |
+| POST | `/orders/:id/ship` | Staff | Ship an order |
+
+### Health Checks
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health/live` | Check application liveness |
+| GET | `/health/ready` | Check application readiness |
+
+## 🏗️ Project Structure
+
+```text
+src/
+├── auth/
+│   ├── auth.controller.ts
+│   ├── auth.service.ts
+│   └── auth.module.ts
+│
+├── users/
+├── products/
+├── cart/
+├── orders/
+├── health/
+├── database/
+│   └── schema.ts
+│
+├── config.ts
+├── app.module.ts
+└── main.ts
+
+drizzle/
+test/
+```
+
+## 🔒 Security & Data Integrity
+
+One of the main goals of this project is to ensure reliable order processing.
+
+Some important design decisions include:
+
+- Prices are stored as integers (cents) to avoid floating-point precision issues.
+- Product stock is updated atomically during checkout.
+- Checkout operations run inside database transactions.
+- Failed checkouts roll back all database changes.
+- Customers can only access their own carts and orders.
+- Staff permissions are enforced through authorization policies.
+- Database constraints prevent invalid stock values.
+
+## 🧪 Testing
+
+The project includes end-to-end tests for important business scenarios.
+
+Run the test suite:
+
+```bash
+npm run test:e2e
+```
+
+The tests cover scenarios such as:
+
+- Role-based access control.
+- Concurrent checkout requests.
+- Preventing overselling.
+- Order cancellation and stock restoration.
+- Preventing duplicate orders.
+
+For concurrency tests, use a dedicated PostgreSQL test database.
+
+```bash
+docker exec shop-db \
+  psql -U postgres \
+  -c "CREATE DATABASE shop_test"
+```
+
+Then run:
+
+```bash
+TEST_DATABASE_URL=postgres://postgres:shop@localhost:5432/shop_test npm run test:e2e
+```
+
+## 📚 Reference
+
+This project was developed following the official NestJS e-commerce backend tutorial.
+
+**Original Tutorial:**
+
+[NestJS – Build an E-commerce Backend](https://docs.nestjs.com/tutorials/ecommerce-backend)
+
+## 📄 License
+
+This project is available under the MIT License.
